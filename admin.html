@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Rezwana's Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 dark:bg-slate-900 text-slate-800 dark:text-gray-200">
+
+    <!-- Header -->
+    <header class="bg-white dark:bg-slate-800 shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Admin Panel</h1>
+            <button id="logoutButton" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Logout</button>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6">
+        <!-- Help Text -->
+        <div class="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 mb-6" role="alert">
+            <p class="font-bold">Admin Access</p>
+            <p>To use this panel, ensure you have created an admin user in your Firebase project (Authentication -> Add user). Use those credentials to log in via the <a href="/login.html" class="underline">login page</a>.</p>
+        </div>
+        
+        <form id="adminForm" novalidate>
+            <!-- Profile Section -->
+            <section class="card p-6 mb-6" aria-labelledby="profile-heading">
+                <h2 id="profile-heading" class="text-xl font-semibold mb-4">Profile Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="name" class="block font-medium">Name</label>
+                        <input type="text" id="name" class="w-full mt-1 p-2 border rounded dark:bg-slate-700 dark:border-slate-600" required>
+                    </div>
+                    <div>
+                        <label for="tagline" class="block font-medium">Tagline</label>
+                        <input type="text" id="tagline" class="w-full mt-1 p-2 border rounded dark:bg-slate-700 dark:border-slate-600">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="aboutText" class="block font-medium">About Text</label>
+                        <textarea id="aboutText" rows="4" class="w-full mt-1 p-2 border rounded dark:bg-slate-700 dark:border-slate-600"></textarea>
+                    </div>
+                     <div>
+                        <label for="email" class="block font-medium">Email</label>
+                        <input type="email" id="email" class="w-full mt-1 p-2 border rounded dark:bg-slate-700 dark:border-slate-600">
+                    </div>
+                    <div>
+                        <label for="linkedin" class="block font-medium">LinkedIn URL</label>
+                        <input type="url" id="linkedin" class="w-full mt-1 p-2 border rounded dark:bg-slate-700 dark:border-slate-600">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Picture Upload -->
+            <section class="card p-6 mb-6" aria-labelledby="pic-heading">
+                <h2 id="pic-heading" class="text-xl font-semibold mb-4">Profile Picture</h2>
+                <img id="profilePicPreview" src="assets/profile-placeholder.jpg" alt="Profile picture preview" class="w-32 h-32 rounded-full mb-4 object-cover">
+                <label for="profilePicFile" class="block font-medium">Upload new picture</label>
+                <input type="file" id="profilePicFile" class="w-full mt-1" accept="image/*">
+                <p class="text-sm text-gray-500 mt-1">Image will be uploaded when you click "Save All".</p>
+            </section>
+
+            <!-- Skills Section -->
+            <section class="card p-6 mb-6" aria-labelledby="skills-heading">
+                <h2 id="skills-heading" class="text-xl font-semibold mb-4">Skills</h2>
+                <div id="skillList" class="flex flex-wrap gap-2 mb-4">
+                    <!-- Skills will be dynamically added here -->
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="newSkill" class="flex-grow p-2 border rounded dark:bg-slate-700 dark:border-slate-600" placeholder="Add a new skill">
+                    <button type="button" id="addSkillBtn" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Add</button>
+                </div>
+            </section>
+
+            <!-- Projects Repeater -->
+            <section class="card p-6 mb-6" aria-labelledby="projects-heading">
+                <h2 id="projects-heading" class="text-xl font-semibold mb-4">Projects</h2>
+                <div id="projectRepeater" class="space-y-6">
+                    <!-- Project fields will be dynamically added here -->
+                </div>
+                <button type="button" id="addProjectBtn" class="mt-4 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Add Project</button>
+            </section>
+            
+            <!-- CV and QR -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- CV Upload -->
+                <div class="card p-6" aria-labelledby="cv-heading">
+                    <h2 id="cv-heading" class="text-xl font-semibold mb-4">CV / Resume</h2>
+                    <p class="mb-2">Current CV: <a id="currentCvLink" href="#" target="_blank" class="text-blue-500 underline">Not available</a></p>
+                    <label for="cvFile" class="block font-medium">Upload new CV (PDF)</label>
+                    <input type="file" id="cvFile" class="w-full mt-1" accept=".pdf">
+                </div>
+                <!-- QR Link -->
+                <div class="card p-6" aria-labelledby="qr-heading">
+                    <h2 id="qr-heading" class="text-xl font-semibold mb-4">QR Code Link</h2>
+                     <label for="qrLink" class="block font-medium">URL for QR Code</label>
+                    <input type="url" id="qrLink" class="w-full mt-1 p-2 border rounded dark:bg-slate-700 dark:border-slate-600" placeholder="https://your-portfolio-link.com">
+                    <button type="button" id="generateQrPreview" class="mt-2 bg-gray-500 text-white px-4 py-2 rounded">Preview QR</button>
+                    <div id="qrPreview" class="mt-4 w-32 h-32 bg-white p-2 rounded"></div>
+                </div>
+            </section>
+
+
+            <!-- Save Button and Messages -->
+            <div class="mt-8 text-center">
+                <button type="submit" id="saveAllBtn" class="bg-green-700 text-white font-bold px-8 py-3 rounded-full text-lg hover:bg-green-800" aria-label="Save all changes">Save All Changes</button>
+                <div id="successMessage" class="hidden mt-4 text-green-600">Successfully saved!</div>
+                <div id="errorMessage" class="hidden mt-4 text-red-600"></div>
+            </div>
+
+        </form>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/davidshimjs-qrcodejs@0.0.2/qrcode.min.js"></script>
+    <script src="admin.js" type="module"></script>
+</body>
+</html>

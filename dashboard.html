@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#eef2ff] p-6">
+
+<h1 class="text-2xl font-bold text-blue-700">Admin Dashboard</h1>
+
+<div class="mt-6 grid gap-6 md:grid-cols-2">
+
+    <!-- Update About -->
+    <div class="bg-white p-6 shadow rounded-xl">
+        <h2 class="font-bold mb-2">Update About Section</h2>
+        <textarea id="aboutText" class="w-full h-32 border p-2 rounded"></textarea>
+        <button onclick="saveAbout()" class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Save</button>
+    </div>
+
+    <!-- Upload Profile Picture -->
+    <div class="bg-white p-6 shadow rounded-xl">
+        <h2 class="font-bold mb-2">Profile Picture</h2>
+        <input id="profileImg" type="file" class="mb-3" />
+        <button onclick="uploadPhoto()" class="px-4 py-2 bg-blue-600 text-white rounded">Upload</button>
+    </div>
+
+    <!-- Upload CV -->
+    <div class="bg-white p-6 shadow rounded-xl">
+        <h2 class="font-bold mb-2">CV Upload</h2>
+        <input id="cvFile" type="file" class="mb-3" />
+        <button onclick="uploadCV()" class="px-4 py-2 bg-blue-600 text-white rounded">Upload CV</button>
+    </div>
+
+</div>
+
+<script src="firebase.js"></script>
+<script src="dashboard.js"></script>
+
+</body>
+</html>
